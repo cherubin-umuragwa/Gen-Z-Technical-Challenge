@@ -1,0 +1,127 @@
+/**
+ * Global Styles
+ * 
+ * Defines CSS custom properties for a unique, warm color palette
+ * and base styles for the application. Uses coral, amber, and teal
+ * to create a distinctive, modern aesthetic.
+ */
+
+:root {
+  /* Unique Color Palette - Warm & Vibrant */
+  --color-primary: #ff6b6b; /* Coral Red */
+  --color-primary-dark: #ee5a52;
+  --color-primary-light: #ff8787;
+  
+  --color-secondary: #f59e0b; /* Amber */
+  --color-secondary-dark: #d97706;
+  --color-secondary-light: #fbbf24;
+  
+  --color-accent: #14b8a6; /* Teal */
+  --color-accent-dark: #0d9488;
+  --color-accent-light: #2dd4bf;
+  
+  /* Neutrals with warmth */
+  --color-bg: #fef6f0; /* Warm off-white */
+  --color-surface: #ffffff;
+  --color-text: #2d1b12; /* Warm dark brown */
+  --color-text-secondary: #6b5447;
+  --color-border: #e8d5c4;
+  
+  /* Shadows with warm tint */
+  --shadow-sm: 0 2px 8px rgba(255, 107, 107, 0.08);
+  --shadow-md: 0 4px 16px rgba(255, 107, 107, 0.12);
+  --shadow-lg: 0 8px 32px rgba(255, 107, 107, 0.16);
+  
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-2xl: 4rem;
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 250ms ease-in-out;
+  --transition-slow: 350ms ease-in-out;
+}
+
+/* Reset and Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus Styles for Accessibility */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Skip to main content link for screen readers */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-primary);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Utility Classes */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Smooth transitions for theme changes */
+* {
+  transition: background-color var(--transition-base),
+              color var(--transition-base),
+              border-color var(--transition-base);
+}
+
+/* Remove transition from animations */
+*:where([class*="animate"]) {
+  transition: none;
+}
